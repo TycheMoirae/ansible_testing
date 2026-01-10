@@ -1,0 +1,11 @@
+---
+- name: Remove an SSH key from hosts
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Remove SSH authorized key
+      ansible.posix.authorized_key:
+        user: "{{ ansible_user }}"
+        key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIkZu0SuNkr1/D+qoW8fnSSwpYjwJyrIs67Yptr2bIXM ansible"
+        state: absent
