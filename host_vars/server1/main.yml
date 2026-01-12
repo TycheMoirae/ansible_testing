@@ -1,0 +1,6 @@
+---
+
+ansible_host: 192.168.68.50
+ansible_user: "{{ vault_ansible_user }}"
+
+...
